@@ -3,17 +3,23 @@ import { LitElement, html} from "lit";
 export class MyElement extends LitElement {
 
   static properties = {
-    message: {},
+    name: {},
   };
 
   constructor() {
     super();
-    this.message = 'Hello again.';
+    this.name = 'Hello again.';
+  }
+
+  changeName(event) {
+    const input = event.target;
+    this.name = input.value;
   }
 
   render() {
     return html`
-    <p>${this.message}</p>
+    <p>${this.name}</p>
+    <input @input=${this.changeName} placeholder="Enter your name">
     `;
   }
 }
